@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Recovery Center</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f0f2f5;
+      color: #1c1e21;
+    }
+
+    header {
+      background: #1877f2;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 26px;
+    }
+
+    header p {
+      margin-top: 7px;
+      opacity: .9;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.08);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd0d5;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #1877f2;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #166fe5;
+    }
+
+    .warning {
+      background: #fff8e1;
+      border-left: 5px solid #f5b400;
+      padding: 14px;
+      margin-top: 15px;
+      border-radius: 6px;
+      line-height: 1.5;
+    }
+
+    .success {
+      display: none;
+      background: #e7f7ed;
+      border-left: 5px solid #31a24c;
+      padding: 14px;
+      margin-top: 15px;
+      border-radius: 6px;
+    }
+
+    .steps {
+      line-height: 1.8;
+      padding-left: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #65676b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Account Recovery Center</h1>
+  <p>Guidance for Facebook & Meta account recovery</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Recovery Assistant</h2>
+
+    <p>
+      Use this page to organize your recovery information and identify
+      the appropriate official recovery process.
+    </p>
+
+    <div class="warning">
+      <strong>Security Notice:</strong><br>
+      Never enter your Facebook password, OTP, recovery code,
+      session cookie, or access token on this website.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Recovery Information</h2>
+
+    <form id="recoveryForm">
+
+      <label>Account Username</label>
+      <input
+        type="text"
+        id="username"
+        placeholder="Example: yourusername"
+        required
+      >
+
+      <label>Account Issue</label>
+
+      <select id="issue" required>
+        <option value="">Select an issue</option>
+        <option>Account suspended</option>
+        <option>Account disabled</option>
+        <option>Account hacked</option>
+        <option>Can't log in</option>
+        <option>Lost email access</option>
+        <option>Lost phone access</option>
+        <option>Other</option>
+      </select>
+
+      <label>Description</label>
+
+      <textarea
+        id="description"
+        placeholder="Describe your account recovery problem..."
+        required
+      ></textarea>
+
+      <button type="submit">
+        Generate Recovery Checklist
+      </button>
+
+    </form>
+
+    <div class="success" id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>Recommended Recovery Steps</h2>
+
+    <ol class="steps">
+      <li>Use the official Facebook/Meta recovery process.</li>
+      <li>Verify ownership using information requested by Meta.</li>
+      <li>Use an email address or phone number you legitimately control.</li>
+      <li>Follow the instructions shown inside the official Meta website.</li>
+      <li>Never give your password or verification codes to another person.</li>
+    </ol>
+  </div>
+
+</div>
+
+<footer>
+  This is an independent recovery-assistance website.
+  It is not affiliated with or operated by Meta.
+</footer>
+
+<script>
+  document.getElementById("recoveryForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const issue = document.getElementById("issue").value;
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+      <strong>Recovery checklist created.</strong><br><br>
+      Account: ${escapeHTML(username)}<br>
+      Issue: ${escapeHTML(issue)}<br><br>
+      No account credentials were collected or transmitted.
+      Please continue using Meta's official recovery process.
+    `;
+  });
+
+  function escapeHTML(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+  }
+</script>
+
+</body>
+</html>
