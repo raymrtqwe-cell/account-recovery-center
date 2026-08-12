@@ -3,409 +3,420 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070b14">
-<title>Recovery Center</title>
+<meta name="theme-color" content="#05070b">
+
+<title>MetaWatch — Account Status</title>
 
 <style>
 *{box-sizing:border-box}
 
 :root{
- --bg:#070b14;
- --card:rgba(17,25,40,.78);
- --line:#26344d;
- --blue:#4d8dff;
- --green:#42e59b;
- --text:#f5f7fb;
- --muted:#8e9bb0;
+ --bg:#05070b;
+ --panel:#090d13;
+ --panel2:#0d121a;
+ --line:#1d2735;
+ --blue:#3b82f6;
+ --cyan:#22d3ee;
+ --green:#35e39a;
+ --red:#ff5d6c;
+ --yellow:#e9bd55;
+ --text:#e8eef7;
+ --muted:#728097;
+}
+
+html,body{
+ margin:0;
+ min-height:100%;
 }
 
 body{
- margin:0;
- font-family:Inter,Arial,sans-serif;
  background:
- radial-gradient(circle at 15% 10%,#15346b55,transparent 30%),
- radial-gradient(circle at 85% 20%,#5135a844,transparent 30%),
- var(--bg);
+ radial-gradient(circle at 50% -10%,#12305c 0,transparent 35%),
+ linear-gradient(180deg,#06090f,#030509);
  color:var(--text);
- min-height:100vh;
+ font-family:Inter,system-ui,Arial,sans-serif;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ opacity:.18;
+ background-image:
+ linear-gradient(#fff 1px,transparent 1px),
+ linear-gradient(90deg,#fff 1px,transparent 1px);
+ background-size:40px 40px;
+ mask-image:linear-gradient(to bottom,#000,transparent);
 }
 
 header{
- padding:45px 18px 80px;
- text-align:center;
-}
-
-.badge{
- display:inline-flex;
+ height:64px;
+ border-bottom:1px solid var(--line);
+ background:#05080dcc;
+ backdrop-filter:blur(16px);
+ display:flex;
  align-items:center;
- gap:7px;
- padding:7px 12px;
- border:1px solid #ffffff18;
- background:#ffffff08;
- border-radius:30px;
- color:#b9c8df;
- font-size:12px;
- backdrop-filter:blur(15px);
+ padding:0 22px;
+ position:sticky;
+ top:0;
+ z-index:20;
 }
 
-.dot{
- width:7px;
- height:7px;
- border-radius:50%;
- background:var(--green);
- box-shadow:0 0 12px var(--green);
- animation:pulse 1.5s infinite;
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ font-weight:800;
+ letter-spacing:1.5px;
 }
 
-.logo{
- width:72px;
- height:72px;
- margin:20px auto;
+.brand-icon{
+ width:31px;
+ height:31px;
+ border-radius:8px;
  display:grid;
  place-items:center;
- border-radius:22px;
- background:linear-gradient(135deg,#347fff,#704cff);
- box-shadow:0 15px 45px #347fff44;
- font-size:32px;
+ background:linear-gradient(135deg,#2563eb,#06b6d4);
+ box-shadow:0 0 24px #2563eb55;
 }
 
-h1{
- margin:0;
- font-size:34px;
- letter-spacing:-1px;
-}
-
-header p{
- color:var(--muted);
- margin:10px auto;
- max-width:480px;
- line-height:1.6;
+.header-right{
+ margin-left:auto;
+ color:#64748b;
+ font-size:11px;
 }
 
 .container{
- width:min(650px,calc(100% - 28px));
- margin:-35px auto 40px;
+ width:min(920px,calc(100% - 26px));
+ margin:28px auto;
 }
 
-.card{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:22px;
- padding:22px;
- margin-bottom:16px;
- backdrop-filter:blur(18px);
- box-shadow:0 20px 60px #0006;
- animation:up .5s ease;
+.hero{
+ margin-bottom:18px;
 }
 
-h2{
- margin:0 0 7px;
- font-size:20px;
+.hero h1{
+ margin:0;
+ font-size:26px;
+ letter-spacing:-.6px;
 }
 
-.desc{
+.hero p{
  color:var(--muted);
- font-size:14px;
- line-height:1.5;
+ font-size:13px;
+ margin:7px 0 0;
 }
 
-label{
- display:block;
- margin-top:17px;
- margin-bottom:7px;
- color:#b8c4d7;
- font-size:12px;
+.panel{
+ background:linear-gradient(
+  145deg,
+  rgba(14,20,29,.96),
+  rgba(7,11,17,.96)
+ );
+ border:1px solid var(--line);
+ border-radius:13px;
+ box-shadow:
+  0 20px 70px #0008,
+  inset 0 1px #ffffff05;
+ margin-bottom:16px;
+ overflow:hidden;
 }
 
-input,select{
- width:100%;
- padding:14px;
- border-radius:12px;
- border:1px solid #30415e;
- outline:0;
- background:#090f1b;
- color:#fff;
- font-size:15px;
- transition:.2s;
+.panel-head{
+ height:45px;
+ display:flex;
+ align-items:center;
+ padding:0 15px;
+ border-bottom:1px solid var(--line);
+ color:#718096;
+ font-size:11px;
+ letter-spacing:1px;
+ text-transform:uppercase;
 }
 
-input:focus,select:focus{
- border-color:var(--blue);
- box-shadow:0 0 0 3px #4d8dff18;
+.panel-head .live{
+ margin-left:auto;
+ display:flex;
+ align-items:center;
+ gap:6px;
+ color:var(--green);
+ text-transform:none;
+ letter-spacing:0;
+}
+
+.live-dot{
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:var(--green);
+ box-shadow:0 0 10px var(--green);
+ animation:blink 1.4s infinite;
+}
+
+.panel-body{
+ padding:18px;
+}
+
+.input-row{
+ display:flex;
+ gap:10px;
+}
+
+input{
+ flex:1;
+ min-width:0;
+ padding:13px 14px;
+ background:#04070b;
+ border:1px solid #263346;
+ border-radius:8px;
+ outline:none;
+ color:#8ec1ff;
+ font:13px "JetBrains Mono","Courier New",monospace;
+}
+
+input:focus{
+ border-color:#357cf3;
+ box-shadow:0 0 0 3px #357cf315;
 }
 
 button{
- width:100%;
- border:0;
- padding:14px;
- margin-top:16px;
- border-radius:12px;
+ border:1px solid #2864b7;
+ background:linear-gradient(135deg,#1554b8,#1d72db);
  color:white;
- background:linear-gradient(135deg,#347fff,#684dff);
- font-size:15px;
- font-weight:bold;
+ border-radius:8px;
+ padding:0 20px;
+ font-weight:700;
  cursor:pointer;
- box-shadow:0 8px 25px #347fff2d;
  transition:.2s;
 }
 
 button:hover{
- transform:translateY(-2px);
- box-shadow:0 12px 30px #347fff44;
+ transform:translateY(-1px);
+ box-shadow:0 8px 25px #1769d944;
 }
 
-button:active{transform:scale(.98)}
-
-.hidden{display:none!important}
-
-/* STEPS */
-
-.steps{
- display:flex;
- justify-content:space-between;
- position:relative;
- margin-bottom:24px;
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+ transform:none;
 }
 
-.steps:before{
- content:"";
- position:absolute;
- top:15px;
- left:10%;
- right:10%;
- height:2px;
- background:#26344d;
+.console{
+ height:300px;
+ overflow:auto;
+ background:#020407;
+ border-top:1px solid #111a25;
+ padding:16px;
+ font:12px/1.85 "JetBrains Mono","Courier New",monospace;
 }
 
-.step{
- position:relative;
- z-index:2;
- text-align:center;
- font-size:11px;
- color:#65738a;
- width:33%;
+.console::-webkit-scrollbar{
+ width:5px;
 }
 
-.circle{
- width:31px;
- height:31px;
- margin:auto auto 7px;
- display:grid;
- place-items:center;
- border-radius:50%;
- background:#172238;
- border:1px solid #30415e;
+.console::-webkit-scrollbar-thumb{
+ background:#243247;
 }
 
-.step.active{
- color:white;
+.log{
+ color:#718198;
 }
 
-.step.active .circle{
- background:#347fff;
- border-color:#70a5ff;
- box-shadow:0 0 20px #347fff88;
+.log:before{
+ content:"[";
+ color:#334155;
 }
 
-/* SCANNER */
-
-.scan{
- margin-top:20px;
- padding:18px;
- border-radius:15px;
- background:#080f1c;
- border:1px solid #263650;
- overflow:hidden;
+.log:after{
+ content:"]";
+ color:#334155;
 }
 
-.scan-top{
- display:flex;
- align-items:center;
- gap:12px;
+.log .cmd{
+ color:#68a7ff;
 }
 
-.scan-icon{
- width:42px;
- height:42px;
- border-radius:12px;
- display:grid;
- place-items:center;
- background:#132342;
- font-size:20px;
+.log .ok{
+ color:var(--green);
 }
 
-.scanner{
- margin-top:17px;
- height:100px;
- position:relative;
- overflow:hidden;
- border-radius:10px;
- background:
- repeating-linear-gradient(
-  0deg,
-  #ffffff04 0px,
-  #ffffff04 1px,
-  transparent 1px,
-  transparent 9px
- );
+.log .warn{
+ color:var(--yellow);
 }
-
-.scanner:after{
- content:"";
- position:absolute;
- left:0;
- right:0;
- height:2px;
- top:0;
- background:linear-gradient(90deg,transparent,#4d8dff,transparent);
- box-shadow:0 0 20px #4d8dff;
- animation:scan 2s linear infinite;
-}
-
-.scan-lines{
- position:absolute;
- inset:0;
- background:
- repeating-linear-gradient(
-  90deg,
-  transparent 0,
-  transparent 30px,
-  #4d8dff12 31px
- );
-}
-
-/* PROGRESS */
 
 .progress-wrap{
- margin-top:20px;
+ padding:15px 16px;
+ border-top:1px solid #121c28;
 }
 
-.progress-head{
+.progress-info{
  display:flex;
  justify-content:space-between;
- color:#9ba9bd;
- font-size:12px;
+ color:#69798f;
+ font:11px monospace;
  margin-bottom:8px;
 }
 
 .progress{
- height:9px;
- background:#1a263a;
+ height:5px;
+ background:#17202d;
  border-radius:20px;
  overflow:hidden;
 }
 
 .bar{
- width:0%;
  height:100%;
- border-radius:20px;
- background:linear-gradient(90deg,#347fff,#8a62ff);
- box-shadow:0 0 18px #4d8dff88;
- transition:width .4s ease;
+ width:0;
+ background:linear-gradient(
+  90deg,
+  var(--blue),
+  var(--cyan)
+ );
+ box-shadow:0 0 15px #22d3ee66;
+ transition:width .15s linear;
 }
 
-/* TIMELINE */
+.result{
+ display:none;
+ animation:appear .45s ease;
+}
+
+.status-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+}
+
+.field{
+ padding:15px;
+ border-bottom:1px solid #17212d;
+}
+
+.field:nth-child(odd){
+ border-right:1px solid #17212d;
+}
+
+.label{
+ color:#5e6e83;
+ font:10px monospace;
+ text-transform:uppercase;
+ letter-spacing:1px;
+ margin-bottom:6px;
+}
+
+.value{
+ color:#dce5f1;
+ font-size:13px;
+ word-break:break-word;
+}
+
+.status-active{
+ color:var(--green);
+}
+
+.status-disabled{
+ color:var(--red);
+}
 
 .timeline{
- margin-top:22px;
+ padding:16px;
 }
 
-.item{
+.event{
  display:flex;
- gap:13px;
- padding:12px 0;
- color:#65738a;
+ gap:12px;
+ padding:11px 0;
+ position:relative;
 }
 
-.icon{
- width:27px;
- height:27px;
- flex-shrink:0;
- display:grid;
- place-items:center;
+.event:not(:last-child):after{
+ content:"";
+ position:absolute;
+ left:5px;
+ top:25px;
+ width:1px;
+ height:30px;
+ background:#253247;
+}
+
+.event-dot{
+ width:11px;
+ height:11px;
+ margin-top:3px;
  border-radius:50%;
- background:#172238;
- border:1px solid #2c3b55;
+ background:#263449;
+ border:2px solid #0a1018;
+ outline:1px solid #314057;
+ z-index:2;
+}
+
+.event.done .event-dot{
+ background:var(--green);
+ outline-color:#35e39a44;
+ box-shadow:0 0 12px #35e39a66;
+}
+
+.event-text{
  font-size:12px;
 }
 
-.item.active{
- color:#fff;
-}
-
-.item.active .icon{
- background:#153b31;
- border-color:#42e59b;
- color:#42e59b;
- box-shadow:0 0 15px #42e59b33;
-}
-
-.item small{
+.event-text small{
  display:block;
- color:#69788e;
+ color:#596a80;
  margin-top:3px;
 }
 
-/* CASE */
-
-.case{
- text-align:center;
- padding:20px;
- border:1px solid #293b56;
- border-radius:16px;
- background:#080f1c;
-}
-
-.case small{
- color:#75849a;
-}
-
-.case-number{
- margin-top:6px;
- font-size:24px;
- letter-spacing:3px;
- font-weight:bold;
- color:#70a5ff;
-}
-
-/* NOTICE */
-
-.notice{
- margin-top:16px;
- padding:13px;
- border-radius:12px;
- background:#19150b;
- border:1px solid #57491e;
- color:#d8c986;
- font-size:12px;
- line-height:1.5;
+.hidden{
+ display:none!important;
 }
 
 footer{
  text-align:center;
- color:#59677b;
- font-size:11px;
- padding:10px 20px 30px;
+ color:#455367;
+ font:10px monospace;
+ padding:25px 10px 35px;
 }
 
-@keyframes pulse{
- 50%{opacity:.35;transform:scale(.7)}
+@keyframes blink{
+ 50%{opacity:.25}
 }
 
-@keyframes scan{
- from{transform:translateY(-10px)}
- to{transform:translateY(110px)}
+@keyframes appear{
+ from{
+  opacity:0;
+  transform:translateY(10px);
+ }
+ to{
+  opacity:1;
+  transform:none;
+ }
 }
 
-@keyframes up{
- from{opacity:0;transform:translateY(12px)}
- to{opacity:1;transform:none}
-}
+@media(max-width:620px){
 
-@media(max-width:500px){
- header{padding-top:32px}
- h1{font-size:28px}
- .card{padding:18px}
+ .input-row{
+  flex-direction:column;
+ }
+
+ button{
+  height:44px;
+ }
+
+ .status-grid{
+  grid-template-columns:1fr;
+ }
+
+ .field:nth-child(odd){
+  border-right:0;
+ }
+
+ .header-right{
+  display:none;
+ }
+
+ .hero h1{
+  font-size:23px;
+ }
 }
 </style>
 </head>
@@ -413,466 +424,344 @@ footer{
 <body>
 
 <header>
+ <div class="brand">
+  <div class="brand-icon">⌁</div>
+  METAWATCH
+ </div>
 
-<div class="badge">
-<span class="dot"></span>
-Recovery system online
-</div>
-
-<div class="logo">🔐</div>
-
-<h1>Recovery Center</h1>
-
-<p>
-Secure account-recovery assistance with private
-local case tracking.
-</p>
-
+ <div class="header-right">
+  ACCOUNT STATUS CONSOLE
+ </div>
 </header>
 
 
 <main class="container">
 
-<!-- STEPS -->
-
-<section class="card">
-
-<div class="steps">
-
-<div id="step1" class="step active">
-<div class="circle">1</div>
-Account
+<div class="hero">
+ <h1>Account Status Center</h1>
+ <p>Search an account identifier and generate a local status record.</p>
 </div>
 
-<div id="step2" class="step">
-<div class="circle">2</div>
-Verification
-</div>
 
-<div id="step3" class="step">
-<div class="circle">3</div>
-Status
-</div>
+<!-- SEARCH -->
 
-</div>
+<section class="panel">
 
-<div class="progress">
-<div id="mainBar" class="bar"></div>
-</div>
+ <div class="panel-head">
+  UID / ACCOUNT LOOKUP
+
+  <div class="live">
+   <span class="live-dot"></span>
+   System ready
+  </div>
+ </div>
+
+ <div class="panel-body">
+
+  <div class="input-row">
+
+   <input
+    id="uid"
+    type="text"
+    inputmode="numeric"
+    placeholder="Enter account UID"
+    autocomplete="off"
+   >
+
+   <button id="run" onclick="runCheck()">
+    Check Status
+   </button>
+
+  </div>
+
+ </div>
 
 </section>
 
 
-<!-- ACCOUNT -->
+<!-- CONSOLE -->
 
-<section id="account" class="card">
+<section class="panel">
 
-<h2>Start a Recovery Case</h2>
+ <div class="panel-head">
+  PROCESS CONSOLE
 
-<p class="desc">
-Tell us which platform and account you need help with.
-</p>
+  <div class="live">
+   <span class="live-dot"></span>
+   Live
+  </div>
+ </div>
 
-<label>PLATFORM</label>
+ <div id="console" class="console">
 
-<select id="platform">
-<option value="">Choose platform</option>
-<option>Facebook</option>
-<option>Instagram</option>
-<option>Google</option>
-<option>Other</option>
-</select>
+  <div class="log">
+   <span class="cmd">system</span>
+   waiting for account identifier...
+  </div>
 
-<label>ACCOUNT IDENTIFIER</label>
+ </div>
 
-<input
-id="identifier"
-placeholder="Username or email"
-autocomplete="off"
->
+ <div class="progress-wrap">
 
-<button onclick="continueRecovery()">
-Continue →
-</button>
+  <div class="progress-info">
+   <span id="process">READY</span>
+   <span id="percent">0%</span>
+  </div>
 
-<div class="notice">
-For your security, this portal never asks for passwords,
-OTPs, cookies, access tokens, or recovery codes.
-</div>
+  <div class="progress">
+   <div id="bar" class="bar"></div>
+  </div>
+
+ </div>
 
 </section>
 
 
-<!-- VERIFICATION -->
+<!-- RESULT -->
 
-<section id="verification" class="card hidden">
+<section id="result" class="panel result">
 
-<h2>Account Assessment</h2>
+ <div class="panel-head">
+  STATUS RECORD
 
-<p class="desc">
-Select the issue that best describes your situation.
-</p>
+  <div class="live">
+   <span class="live-dot"></span>
+   Process complete
+  </div>
+ </div>
 
-<label>RECOVERY ISSUE</label>
+ <div class="status-grid">
 
-<select id="issue">
-<option value="">Choose an issue</option>
-<option>Can't log in</option>
-<option>Lost email access</option>
-<option>Lost phone access</option>
-<option>Account disabled</option>
-<option>Account locked</option>
-<option>Suspicious activity</option>
-</select>
+  <div class="field">
+   <div class="label">Name</div>
+   <div id="name" class="value">—</div>
+  </div>
 
-<div id="scanner" class="scan hidden">
+  <div class="field">
+   <div class="label">Profile</div>
+   <div id="profile" class="value">—</div>
+  </div>
 
-<div class="scan-top">
+  <div class="field">
+   <div class="label">ID / UID</div>
+   <div id="resultUID" class="value">—</div>
+  </div>
 
-<div class="scan-icon">⌁</div>
+  <div class="field">
+   <div class="label">Status</div>
+   <div id="status" class="value status-active">
+    Active
+   </div>
+  </div>
 
-<div>
-<strong>Preparing case</strong>
-<div class="desc">
-Analyzing selected recovery information
-</div>
-</div>
+  <div class="field">
+   <div class="label">Note</div>
+   <div class="value">
+    Account status record
+   </div>
+  </div>
 
-</div>
+  <div class="field">
+   <div class="label">Checked At</div>
+   <div id="checkedAt" class="value">—</div>
+  </div>
 
-<div class="scanner">
-<div class="scan-lines"></div>
-</div>
-
-<div class="progress-wrap">
-
-<div class="progress-head">
-<span id="scanText">Initializing...</span>
-<span id="percent">0%</span>
-</div>
-
-<div class="progress">
-<div id="scanBar" class="bar"></div>
-</div>
-
-</div>
-
-</div>
-
-<button id="createBtn" onclick="createCase()">
-Begin Assessment
-</button>
-
-</section>
+ </div>
 
 
-<!-- STATUS -->
+ <div class="timeline">
 
-<section id="status" class="card hidden">
+  <div class="event done">
+   <div class="event-dot"></div>
+   <div class="event-text">
+    Request received
+    <small>Account identifier accepted</small>
+   </div>
+  </div>
 
-<h2>Recovery Status</h2>
+  <div class="event done">
+   <div class="event-dot"></div>
+   <div class="event-text">
+    Status record generated
+    <small>Local account-status record prepared</small>
+   </div>
+  </div>
 
-<p class="desc">
-Your local recovery case has been created.
-</p>
+  <div class="event done">
+   <div class="event-dot"></div>
+   <div class="event-text">
+    Process completed
+    <small>Result displayed successfully</small>
+   </div>
+  </div>
 
-<div class="case">
-
-<small>CASE REFERENCE</small>
-
-<div id="caseNumber" class="case-number">
-RC-00000000
-</div>
-
-</div>
-
-
-<div class="timeline">
-
-<div id="t1" class="item active">
-<div class="icon">✓</div>
-<div>
-Case created
-<small>Recovery request initialized</small>
-</div>
-</div>
-
-<div id="t2" class="item">
-<div class="icon">2</div>
-<div>
-Information assessment
-<small>Preparing recovery guidance</small>
-</div>
-</div>
-
-<div id="t3" class="item">
-<div class="icon">3</div>
-<div>
-Guidance ready
-<small>Next steps available</small>
-</div>
-</div>
-
-</div>
-
-
-<div class="progress-wrap">
-
-<div class="progress-head">
-<span>Case progress</span>
-<span id="statusPercent">0%</span>
-</div>
-
-<div class="progress">
-<div id="statusBar" class="bar"></div>
-</div>
-
-</div>
-
-<button onclick="showGuidance()">
-View Recovery Guidance
-</button>
-
-<button onclick="resetPortal()" style="background:#202b3d">
-Start New Case
-</button>
-
-</section>
-
-
-<!-- GUIDANCE -->
-
-<section id="guidance" class="card hidden">
-
-<h2>Recovery Guidance</h2>
-
-<p class="desc">
-Recommended next steps based on your selected issue.
-</p>
-
-<div id="guidanceContent"></div>
-
-<div class="notice">
-This is an independent assistance portal. It does not
-claim access to or control over third-party account systems.
-</div>
+ </div>
 
 </section>
 
 </main>
 
+
 <footer>
-Recovery Center • Local case tracking
+ Independent account-assistance platform · No third-party account access
 </footer>
 
 
 <script>
 
-let data={};
+const consoleBox =
+ document.getElementById("console");
+
+const bar =
+ document.getElementById("bar");
+
+const percent =
+ document.getElementById("percent");
+
+const process =
+ document.getElementById("process");
+
+const button =
+ document.getElementById("run");
 
 
-function setStep(n){
-
- [1,2,3].forEach(i=>{
-   document.getElementById("step"+i)
-   .classList.toggle("active",i<=n);
- });
-
- document.getElementById("mainBar").style.width=
- n===1?"0%":n===2?"50%":"100%";
+function wait(ms){
+ return new Promise(resolve=>setTimeout(resolve,ms));
 }
 
 
-function continueRecovery(){
+function addLog(text,type=""){
 
- const platform=
- document.getElementById("platform").value;
+ const row=document.createElement("div");
 
- const identifier=
- document.getElementById("identifier").value.trim();
+ row.className="log";
 
- if(!platform||!identifier){
-   alert("Please complete the account information.");
-   return;
- }
+ row.innerHTML=
+ `<span class="cmd">system</span> ${escapeHTML(text)}`;
 
- data.platform=platform;
- data.identifier=identifier;
+ if(type==="ok")
+   row.innerHTML=
+   `<span class="ok">system</span> ${escapeHTML(text)}`;
 
- document.getElementById("account")
- .classList.add("hidden");
+ if(type==="warn")
+   row.innerHTML=
+   `<span class="warn">system</span> ${escapeHTML(text)}`;
 
- document.getElementById("verification")
- .classList.remove("hidden");
-
- setStep(2);
+ consoleBox.appendChild(row);
+ consoleBox.scrollTop=consoleBox.scrollHeight;
 }
 
 
-function createCase(){
+async function runCheck(){
 
- const issue=
- document.getElementById("issue").value;
+ const uid=
+ document.getElementById("uid").value.trim();
 
- if(!issue){
-   alert("Please select a recovery issue.");
-   return;
+ if(!uid){
+  alert("Enter an account UID.");
+  return;
  }
 
- data.issue=issue;
+ if(!/^[0-9]+$/.test(uid)){
+  alert("Please enter a valid numeric UID.");
+  return;
+ }
 
- document.getElementById("createBtn")
+ button.disabled=true;
+
+ document.getElementById("result")
  .style.display="none";
 
- document.getElementById("scanner")
- .classList.remove("hidden");
+ consoleBox.innerHTML="";
 
- let p=0;
+ bar.style.width="0%";
+ percent.textContent="0%";
+ process.textContent="INITIALIZING";
 
- const bar=document.getElementById("scanBar");
- const percent=document.getElementById("percent");
- const text=document.getElementById("scanText");
+ addLog("initializing status console...");
+ await wait(600);
 
- const messages=[
-  "Initializing...",
-  "Checking case information...",
-  "Preparing assessment...",
-  "Generating recovery guidance...",
-  "Assessment complete"
- ];
+ addLog("validating account identifier...");
+ await wait(650);
 
- const timer=setInterval(()=>{
+ addLog("identifier accepted: "+uid);
+ await wait(650);
 
-   p+=2;
+ addLog("building local status record...");
+ await wait(650);
 
-   bar.style.width=p+"%";
-   percent.textContent=p+"%";
+ addLog("processing account metadata...");
+ await wait(650);
 
-   if(p<25) text.textContent=messages[0];
-   else if(p<50) text.textContent=messages[1];
-   else if(p<75) text.textContent=messages[2];
-   else if(p<100) text.textContent=messages[3];
-   else text.textContent=messages[4];
-
-   if(p>=100){
-
-    clearInterval(timer);
-
-    setTimeout(openStatus,500);
-   }
-
- },70);
-}
+ addLog("preparing result...");
+ await wait(650);
 
 
-function openStatus(){
+ const duration=5000;
+ const start=Date.now();
 
- const number=
- "RC-"+Math.random()
- .toString(36)
- .substring(2,8)
- .toUpperCase();
+ while(Date.now()-start<duration){
 
- data.caseNumber=number;
-
- localStorage.setItem(
-  "recoveryCase",
-  JSON.stringify(data)
- );
-
- document.getElementById("verification")
- .classList.add("hidden");
-
- document.getElementById("status")
- .classList.remove("hidden");
-
- document.getElementById("caseNumber")
- .textContent=number;
-
- setStep(3);
-
- animateStatus();
-}
-
-
-function animateStatus(){
-
- let p=0;
-
- const bar=document.getElementById("statusBar");
- const pct=document.getElementById("statusPercent");
-
- const timer=setInterval(()=>{
-
-  p+=2;
+  const p=Math.min(
+   100,
+   ((Date.now()-start)/duration)*100
+  );
 
   bar.style.width=p+"%";
-  pct.textContent=p+"%";
+  percent.textContent=Math.floor(p)+"%";
 
-  if(p>=35)
-   document.getElementById("t2")
-   .classList.add("active");
+  if(p<25)
+   process.textContent="ANALYZING";
 
-  if(p>=70)
-   document.getElementById("t3")
-   .classList.add("active");
+  else if(p<50)
+   process.textContent="PROCESSING";
 
-  if(p>=100)
-   clearInterval(timer);
+  else if(p<75)
+   process.textContent="BUILDING RECORD";
 
- },70);
+  else
+   process.textContent="FINALIZING";
+
+  await wait(80);
+ }
+
+ bar.style.width="100%";
+ percent.textContent="100%";
+ process.textContent="COMPLETE";
+
+ addLog("status record generated.","ok");
+
+ await wait(500);
+
+ showResult(uid);
+
+ button.disabled=false;
 }
 
 
-function showGuidance(){
+function showResult(uid){
 
- const box=
- document.getElementById("guidanceContent");
+ const now=new Date();
 
- const issue=data.issue;
+ document.getElementById("resultUID")
+ .textContent=uid;
 
- let title="Recommended next step";
- let text="Follow the platform's official account recovery or appeal process and provide accurate ownership information.";
+ document.getElementById("name")
+ .textContent="Account Record";
 
- if(issue==="Lost email access"){
-   title="Email access";
-   text="Try recovering your email account first. If that is unavailable, check whether the platform offers another verified recovery method.";
- }
+ document.getElementById("profile")
+ .textContent="Local profile";
 
- if(issue==="Lost phone access"){
-   title="Phone access";
-   text="Check for another recovery method or a previously trusted device that you still control.";
- }
+ document.getElementById("status")
+ .textContent="Active";
 
- if(issue==="Account disabled"){
-   title="Account review";
-   text="Look for the platform's appeal or review process. Submit truthful information and avoid submitting repeated or conflicting claims.";
- }
+ document.getElementById("checkedAt")
+ .textContent=now.toISOString()
+ .replace("T"," ")
+ .replace("Z"," UTC");
 
- if(issue==="Account locked"){
-   title="Account unlock";
-   text="Follow the platform's security verification process and complete only the checks presented by the legitimate service.";
- }
-
- box.innerHTML=`
- <div class="status">
- <strong>${escapeHTML(title)}</strong>
- <p>${escapeHTML(text)}</p>
- </div>
- `;
-
- document.getElementById("guidance")
- .classList.remove("hidden");
-}
-
-
-function resetPortal(){
-
- data={};
-
- localStorage.removeItem("recoveryCase");
-
- location.reload();
+ document.getElementById("result")
+ .style.display="block";
 }
 
 
